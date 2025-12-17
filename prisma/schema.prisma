@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model document {
+  id           Int       @id @default(autoincrement())
+  title        String?
+  content      String?   @db.Text
+  confluenceId String?
+  status       String?   @default("DRAFT")
+  createdAt    DateTime? @default(now())
+  updatedAt    DateTime? @default(now())
+}
+
+model user {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique(map: "User_email_key")
+  password  String?
+  name      String?
+  createdAt DateTime? @default(now())
+}
