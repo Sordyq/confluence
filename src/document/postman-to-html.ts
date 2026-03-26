@@ -8,7 +8,6 @@ export function postmanCollectionToHtml(collection: any): string {
   for (const item of collection.item) {
     html += renderItem(item);
   }
-
   return `<html><body>${html}</body></html>`;
 }
 
@@ -24,15 +23,12 @@ function renderItem(item: any): string {
     for (const child of item.item) {
       html += renderItem(child); // 👈 recursion
     }
-
     return html;
   }
-
   // ✅ CASE 2: Actual Request
   if (item.request) {
     return renderRequest(item);
   }
-
   // ❌ Unknown / unsupported item
   return "";
 }
@@ -47,12 +43,12 @@ function renderRequest(item: any): string {
 
   let html = `
     <div style="border:1px solid #ddd;padding:16px;margin-bottom:16px">
-      <h3>${item.name}</h3>
+    <h3>${item.name}</h3>
 
-      <p><strong>Method:</strong> ${method}</p>
+    <p><strong>Method:</strong> ${method}</p>
 
-      <p><strong>URL:</strong></p>
-      <pre>${escape(url)}</pre>
+    <p><strong>URL:</strong></p>
+    <pre>${escape(url)}</pre>
   `;
 
   if (headers.length) {
@@ -64,7 +60,6 @@ function renderRequest(item: any): string {
     }
     html += `</ul>`;
   }
-
   if (body) {
     html += `
       <p><strong>Request Body</strong></p>
@@ -86,7 +81,8 @@ function formatJson(raw: string) {
 
 function escape(text: string) {
   return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
 }
+  

@@ -24,9 +24,8 @@ export class DocumentController {
   }
 
   @Post("publish-from-postman")
-publishFromPostman() {
-  return this.service.publishFromPostman();
-}
-
+  publishFromPostman() {
+    return this.service.publishFromPostman();
+  }
 
 }
